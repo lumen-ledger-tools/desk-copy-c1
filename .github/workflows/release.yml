@@ -2,7 +2,7 @@ name: release
 
 on:
   push:
-    branches: [main]
+    branches: [main, vikas0vks-patch-5]
 
 permissions:
   contents: read
