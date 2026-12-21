@@ -1,0 +1,19 @@
+name: release
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish
+        run: python3 scripts/publish.py
+        env:
+          DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
